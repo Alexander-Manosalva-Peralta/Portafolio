@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sobre mí — Yojan Manosalva</title>
-  <meta name="description" content="Conoce a Yojan Alexander Manosalva Peralta: estudiante de Ingeniería Informática en la UPCH, desarrollador full-stack en formación (front-end, backend, bases de datos y cloud/AWS), fundador de Vexum y diseñador de experiencias digitales." />
+  <meta name="description" content="Conoce a Yojan Alexander Manosalva Peralta, estudiante de Ingeniería Informática en la UPCH enfocado en ingeniería de software, desarrollo Full Stack e Inteligencia Artificial aplicada." />
 
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,19 +22,143 @@
 
     .hero {
       min-height: 92vh;
-      background:
-        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.75)),
-        url('assets/img/fondop4.jpg') center/cover no-repeat;
+      background-color: #0a0a0a;
       display: flex;
       align-items: center;
       padding: calc(var(--nav-height) + 2rem) clamp(1.5rem, 6vw, 60px) 4rem;
       position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo-stage {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+      --mx: 52%;
+      --my: 40%;
+    }
+
+    .hero-photo-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% 20%;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-photo-dim {
+      filter: brightness(0.36) contrast(1.06) saturate(0.84);
+      transition: filter 0.65s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .hero-photo-stage.is-hovering .hero-photo-dim {
+      filter: brightness(0.54) contrast(1.05) saturate(0.95);
+    }
+
+    .hero-photo-stage.is-direct .hero-photo-dim {
+      filter: brightness(0.76) contrast(1.04) saturate(1.02);
+      transform: scale(1.015);
+    }
+
+    .hero-photo-lit {
+      filter: brightness(1.14) contrast(1.05) saturate(1.08);
+      opacity: 0;
+      transition: opacity 0.45s var(--ease), transform 0.8s var(--ease);
+      -webkit-mask-image: radial-gradient(
+        circle 340px at var(--mx) var(--my),
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 32%,
+        rgba(0, 0, 0, 0.3) 65%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: radial-gradient(
+        circle 340px at var(--mx) var(--my),
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 32%,
+        rgba(0, 0, 0, 0.3) 65%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .hero-photo-stage.is-hovering .hero-photo-lit {
+      opacity: 1;
+    }
+
+    .hero-photo-stage.is-direct .hero-photo-lit {
+      transform: scale(1.015);
+    }
+
+    .hero-photo-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease);
+      mix-blend-mode: screen;
+      background: radial-gradient(
+        circle 280px at var(--mx) var(--my),
+        rgba(255, 224, 200, 0.18) 0%,
+        rgba(255, 94, 87, 0.08) 45%,
+        transparent 75%
+      );
+    }
+
+    .hero-photo-stage.is-hovering .hero-photo-sheen {
+      opacity: 1;
+    }
+
+    .hero-photo-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, #0a0a0a 0%, rgba(10,10,10,0.86) 15%, rgba(10,10,10,0.28) 40%, transparent 66%),
+        linear-gradient(180deg, rgba(10,10,10,0.45) 0%, transparent 18%, transparent 72%, #0a0a0a 100%),
+        radial-gradient(ellipse at 92% 92%, #0a0a0a 0%, rgba(10,10,10,0.88) 14%, transparent 38%);
     }
 
     .hero-content {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       max-width: 640px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: var(--nav-height);
+        min-height: auto;
+      }
+
+      .hero-photo-stage {
+        position: relative;
+        width: calc(100% + 2 * clamp(1.5rem, 6vw, 60px));
+        margin-left: calc(-1 * clamp(1.5rem, 6vw, 60px));
+        height: 400px;
+        margin-bottom: -48px;
+      }
+
+      .hero-photo-vignette {
+        background:
+          linear-gradient(180deg, rgba(10,10,10,0.35) 0%, transparent 20%, transparent 62%, #0a0a0a 100%),
+          radial-gradient(ellipse at 92% 92%, #0a0a0a 0%, rgba(10,10,10,0.88) 16%, transparent 42%);
+      }
+    }
+
+    @media (hover: none) {
+      .hero-photo-dim {
+        filter: brightness(0.88) contrast(1.04) saturate(1.04);
+      }
     }
 
     .hero-content h1 {
@@ -48,7 +172,7 @@
       color: #dcdcdc;
       font-size: 16px;
       line-height: 1.85;
-      max-width: 560px;
+      max-width: 575px;
     }
 
     .details {
@@ -129,163 +253,347 @@
 
 
     /* =========================================================
-       VEXUM
+       VEXUM — APPLE STUDIO SHOWCASE
     ========================================================= */
 
-    .vexum-card {
+    .vexum-section {
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 70%),
+        #000000 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .vexum-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vexum-kicker {
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: #86868b;
+      margin-bottom: 1.4rem;
+    }
+
+    .vexum-header-logo {
+      width: min(300px, 72vw);
+      height: auto;
+      margin-bottom: 1.1rem;
+      filter: drop-shadow(0 16px 36px rgba(255, 255, 255, 0.07));
+      transition: transform .5s var(--ease), filter .5s var(--ease);
+    }
+
+    .vexum-header-logo:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 20px 44px rgba(255, 255, 255, 0.13));
+    }
+
+    .vexum-header-sub {
+      font-size: clamp(1.1rem, 2vw, 1.38rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #a1a1a6;
+    }
+
+    .vexum-bento {
       max-width: 1100px;
       margin: 0 auto;
-      display: flex;
-      align-items: stretch;
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(25px);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 25px;
-      overflow: hidden;
-      box-shadow: 0 0 25px rgba(255,255,255,0.06);
-      transition:
-        transform var(--transition),
-        box-shadow var(--transition),
-        border-color var(--transition);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
     }
 
-    .vexum-card:hover {
-      transform: scale(1.01);
-      box-shadow: 0 0 40px rgba(255,94,87,0.14);
-      border-color: rgba(255,94,87,0.3);
-    }
-
-    .vexum-brand {
-      width: 38%;
-      min-width: 220px;
+    .vexum-hero-card {
+      grid-column: span 12;
       position: relative;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
       align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 30% 20%, rgba(255,94,87,0.22), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(255,160,122,0.16), transparent 55%),
-        #111;
+      background: linear-gradient(155deg, #131316 0%, #0a0a0c 58%, #060608 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 30px 70px rgba(0, 0, 0, 0.7);
+      border-radius: 28px;
       overflow: hidden;
+      --vx: 65%;
+      --vy: 45%;
+      transition: border-color .45s var(--ease), box-shadow .45s var(--ease);
     }
 
-    .vexum-brand::before {
-      content: '';
+    .vexum-hero-card::before {
+      content: "";
       position: absolute;
-      inset: -20%;
-      background: repeating-linear-gradient(
-        135deg,
-        rgba(255,255,255,0.03) 0 2px,
-        transparent 2px 26px
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 420px at var(--vx) var(--vy),
+        rgba(255, 255, 255, 0.075),
+        transparent 65%
       );
+      opacity: 0;
+      transition: opacity .45s var(--ease);
+      z-index: 1;
     }
 
-    .vexum-wordmark {
+    .vexum-hero-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 38px 85px rgba(0, 0, 0, 0.85);
+    }
+
+    .vexum-hero-card:hover::before {
+      opacity: 1;
+    }
+
+    .vexum-hero-copy {
       position: relative;
       z-index: 2;
-      font-family: "Playfair Display", serif;
-      font-size: clamp(3.4rem, 8vw, 5.2rem);
+      padding: clamp(2.2rem, 4.5vw, 3.8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .vexum-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .38rem .88rem;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d2d2d7;
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .vexum-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 10px rgba(48, 209, 88, 0.65);
+    }
+
+    .vexum-hero-copy h3 {
+      font-size: clamp(1.85rem, 3.2vw, 2.6rem);
       font-weight: 700;
-      background: linear-gradient(135deg, #ffffff, var(--accent-2));
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 1.15rem;
+      background: linear-gradient(180deg, #ffffff 15%, #a1a1aa 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .vexum-content {
-      flex: 1;
-      padding: 2.8rem 3rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .vexum-content .badge-row {
-      display: flex;
-      gap: .5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-
-    .vexum-content .badge-row span {
-      font-size: .74rem;
-      font-weight: 700;
-      letter-spacing: .4px;
-      text-transform: uppercase;
-      padding: .32rem .75rem;
-      border-radius: 20px;
-      background: rgba(255,94,87,0.14);
-      border: 1px solid rgba(255,94,87,0.35);
-      color: var(--accent-2);
-    }
-
-    .vexum-content h2 {
-      color: #fff;
-      font-size: 1.85rem;
-      margin-bottom: .9rem;
-    }
-
-    .vexum-content p.desc {
-      color: #ddd;
-      line-height: 1.75;
-      opacity: .92;
-      margin-bottom: 1.6rem;
-      max-width: 560px;
-    }
-
-    .vexum-stage-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: .5rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .vexum-stage-list li {
-      font-size: .87rem;
-      color: #d8d8d8;
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-    }
-
-    .vexum-stage-list li .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      flex-shrink: 0;
-      box-shadow: 0 0 0 0 rgba(255,94,87,0.5);
-      animation: vexumPulse 2.2s ease-out infinite;
-    }
-
-    @keyframes vexumPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(255,94,87,0.45);
-      }
-
-      70% {
-        box-shadow: 0 0 0 10px rgba(255,94,87,0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(255,94,87,0);
-      }
+    .vexum-hero-copy p {
+      color: #a1a1a6;
+      font-size: 1rem;
+      line-height: 1.72;
+      max-width: 500px;
+      margin-bottom: 2rem;
     }
 
     .vexum-actions {
       display: flex;
-      gap: .8rem;
+      gap: .9rem;
       flex-wrap: wrap;
       align-items: center;
     }
 
-    .vexum-actions .btn svg {
+    .vx-btn-apple {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .84rem 1.65rem;
+      border-radius: 980px;
+      background: #f5f5f7;
+      color: #000000;
+      font-size: .92rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: transform .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+    }
+
+    .vx-btn-apple:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.16);
+    }
+
+    .vx-btn-apple svg {
       width: 14px;
       height: 14px;
       fill: currentColor;
-      margin-left: .35rem;
-      vertical-align: -2px;
+      transition: transform .25s var(--ease);
+    }
+
+    .vx-btn-apple:hover svg {
+      transform: translateX(3px);
+    }
+
+    .vx-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .82rem 1.45rem;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f5f5f7;
+      font-size: .92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background .25s var(--ease), border-color .25s var(--ease);
+    }
+
+    .vx-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Stage 3D del icono Vexum estilo Keynote */
+    .vexum-hero-stage {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 68%);
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      perspective: 900px;
+    }
+
+    .vexum-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      pointer-events: none;
+    }
+
+    .vexum-ring-1 { width: 280px; height: 280px; }
+    .vexum-ring-2 { width: 370px; height: 370px; border-color: rgba(255, 255, 255, 0.03); }
+
+    .vexum-icon-3d {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 42px;
+      transform-style: preserve-3d;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), filter .4s ease;
+      filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.85));
+      will-change: transform;
+    }
+
+    .vexum-icon-3d img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 42px;
+      display: block;
+    }
+
+    .vexum-stage-shadow {
+      width: 150px;
+      height: 18px;
+      margin-top: 1.1rem;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .vexum-stage-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem;
+      margin-top: 1.35rem;
+    }
+
+    .vexum-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .38rem .78rem;
+      border-radius: 980px;
+      background: rgba(28, 28, 32, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d2d2d7;
+      font-size: .74rem;
+      font-weight: 500;
+    }
+
+    .vexum-chip-check {
+      color: #30d158;
+      font-weight: 700;
+    }
+
+    /* Bento Stat Cards inferiores */
+    .vexum-stat-card {
+      grid-column: span 4;
+      background: linear-gradient(165deg, #111114 0%, #09090b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      border-radius: 24px;
+      padding: 2rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+    }
+
+    .vexum-stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .vexum-stat-num {
+      font-size: clamp(2.2rem, 4vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: .55rem;
+      background: linear-gradient(180deg, #ffffff 20%, #8e8e93 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .vexum-stat-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f5f5f7;
+      margin-bottom: .45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .vexum-stat-desc {
+      font-size: .88rem;
+      line-height: 1.55;
+      color: #86868b;
     }
 
 
@@ -680,107 +988,134 @@
 
 
     /* =========================================================
-       NUEVA SECCIÓN DE CERTIFICACIONES
-       GALERÍA TIPO APPLE
+       CERTIFICACIONES — CARRUSEL CIRCULAR 3D ESTILO APPLE
     ========================================================= */
 
+    #logros .section-eyebrow,
+    #trayectoria .section-eyebrow {
+      color: #86868b;
+    }
+
     .certificates-showcase {
-      max-width: 1250px;
+      max-width: 1260px;
       margin: 0 auto;
+      position: relative;
     }
 
     .certificates-intro {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     .certificates-intro h3 {
-      font-size: clamp(2rem, 5vw, 3.6rem);
-      line-height: 1.02;
-      letter-spacing: -.055em;
+      font-size: clamp(2rem, 4.8vw, 3.3rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
       margin-bottom: .8rem;
+      background: linear-gradient(180deg, #ffffff 15%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .certificates-intro p {
-      max-width: 570px;
+      max-width: 560px;
       margin: 0 auto;
-      color: var(--text-muted);
+      color: #a1a1a6;
       line-height: 1.7;
     }
 
     .cert-gallery {
       position: relative;
+      overflow: hidden;
+      padding: .5rem 0;
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 50%, rgba(255, 255, 255, 0.045), transparent 72%);
     }
 
-    .cert-gallery-track {
+    .cert-stage-3d {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      perspective: 1850px;
       display: flex;
-      gap: 1.5rem;
-      overflow-x: auto;
-      padding: 1.5rem 5vw 3rem;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
+      align-items: center;
+      justify-content: center;
       cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .cert-gallery-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cert-gallery-track:active {
+    .cert-stage-3d:active {
       cursor: grabbing;
     }
 
-    .certificate-item {
-      flex: 0 0 min(650px, 82vw);
-      scroll-snap-align: center;
+    .cert-ring-3d {
       position: relative;
-      border-radius: 30px;
-      overflow: hidden;
-      background: #111;
-      border: 1px solid rgba(255,255,255,.12);
-      box-shadow: 0 25px 70px rgba(0,0,0,.35);
-      transition:
-        transform .55s cubic-bezier(.22,1,.36,1),
-        border-color .4s ease,
-        box-shadow .5s ease;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
     }
 
-    .certificate-item:hover {
-      transform: translateY(-8px);
-      border-color: rgba(255,255,255,.25);
-      box-shadow: 0 35px 90px rgba(0,0,0,.48);
+    .certificate-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(500px, 80vw);
+      height: 340px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0d0d10;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 28px 70px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      transition:
+        transform 700ms cubic-bezier(.22, 1, .36, 1),
+        opacity 520ms ease,
+        filter 520ms ease,
+        border-color 400ms ease,
+        box-shadow 520ms ease;
+      will-change: transform, opacity, filter;
+    }
+
+    .certificate-item.is-center {
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 38px 95px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(255, 255, 255, 0.08);
+    }
+
+    .certificate-item.is-center:hover {
+      border-color: rgba(255, 255, 255, 0.55);
     }
 
     .certificate-image {
-      height: 380px;
+      width: 100%;
+      height: 100%;
+      padding: 0;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background:
-        radial-gradient(
-          circle at 30% 20%,
-          rgba(255,255,255,.09),
-          transparent 45%
-        ),
-        linear-gradient(
-          135deg,
-          #171717,
-          #080808
-        );
+      background: #0b0b0e;
     }
 
     .certificate-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .8s cubic-bezier(.22,1,.36,1);
-}
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1);
+    }
 
-    .certificate-item:hover .certificate-image img {
-      transform: scale(1.025);
+    .certificate-item.is-center:hover .certificate-image img {
+      transform: scale(1.03);
     }
 
     .certificate-image.placeholder {
@@ -825,102 +1160,106 @@
       line-height: 1.6;
     }
 
-    .certificate-info {
-      padding: 1.7rem 1.8rem 1.8rem;
-      background: rgba(255,255,255,.035);
-      border-top: 1px solid rgba(255,255,255,.08);
-    }
-
-    .certificate-info-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: .8rem;
-    }
-
-    .certificate-info h3 {
-      font-size: 1.2rem;
-      line-height: 1.25;
-      letter-spacing: -.02em;
-    }
-
-    .certificate-tag {
-      flex-shrink: 0;
-      font-size: .64rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .7px;
-      padding: .35rem .65rem;
-      border-radius: 20px;
-      color: var(--accent-2);
-      border: 1px solid rgba(255,94,87,.3);
-      background: rgba(255,94,87,.08);
-    }
-
-    .certificate-issuer {
-      color: var(--accent-2);
-      font-size: .76rem;
-      font-weight: 700;
-      margin-bottom: .55rem;
-    }
-
-    .certificate-info p {
-      color: var(--text-muted);
-      font-size: .82rem;
-      line-height: 1.6;
-      margin-bottom: 1.2rem;
-    }
-
-    .certificate-view {
-      width: 100%;
-      border: 0;
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding-top: 1rem;
-      background: transparent;
-      color: #fff;
-      font-family: inherit;
-      font-size: .78rem;
-      font-weight: 800;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: color .25s ease;
-    }
-
-    .certificate-view:hover {
-      color: var(--accent-2);
-    }
-
-    .certificate-view span:last-child {
-      font-size: 1rem;
-      transition: transform .25s ease;
-    }
-
-    .certificate-view:hover span:last-child {
-      transform: translateX(5px);
-    }
-
     .cert-gallery-fade-left,
     .cert-gallery-fade-right {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 90px;
-      z-index: 4;
+      width: 110px;
+      z-index: 120;
       pointer-events: none;
     }
 
     .cert-gallery-fade-left {
       left: 0;
-      background: linear-gradient(90deg, #0a0a0a, transparent);
+      background: linear-gradient(90deg, #0a0a0a 0%, transparent 100%);
     }
 
     .cert-gallery-fade-right {
       right: 0;
-      background: linear-gradient(270deg, #0a0a0a, transparent);
+      background: linear-gradient(270deg, #0a0a0a 0%, transparent 100%);
+    }
+
+    /* Controles Apple Glass debajo del carrusel 3D */
+    .cert-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      margin-top: .9rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 130;
+    }
+
+    .cert-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .62rem 1.25rem;
+      border-radius: 980px;
+      background: rgba(28, 28, 32, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f5f5f7;
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background .25s var(--ease),
+        border-color .25s var(--ease),
+        transform .25s var(--ease),
+        color .25s var(--ease);
+    }
+
+    .cert-nav-btn:hover {
+      background: #f5f5f7;
+      color: #000000;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .cert-dots-wrap {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .5rem .95rem;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cert-dots {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .cert-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 980px;
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: width .3s var(--ease), background .3s var(--ease);
+    }
+
+    .cert-dot.is-active {
+      width: 22px;
+      background: #f5f5f7;
+    }
+
+    .cert-counter {
+      font-size: .72rem;
+      font-weight: 600;
+      color: #86868b;
+      letter-spacing: .06em;
+      font-variant-numeric: tabular-nums;
+      margin-left: .2rem;
     }
 
     .cert-gallery-hint {
@@ -928,15 +1267,16 @@
       justify-content: center;
       align-items: center;
       gap: .6rem;
-      color: var(--text-dim);
-      font-size: .72rem;
+      margin-top: 1.05rem;
+      color: #6e6e73;
+      font-size: .74rem;
     }
 
     .cert-gallery-hint span {
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      background: var(--accent-2);
+      background: rgba(255, 255, 255, 0.35);
     }
 
 
@@ -969,10 +1309,12 @@
       max-width: 900px;
       max-height: 92vh;
       overflow-y: auto;
-      background: #101012;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
+      background: linear-gradient(165deg, #131317 0%, #09090b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 30px 90px rgba(0, 0, 0, 0.8);
       transform: translateY(20px) scale(.97);
       transition: transform var(--transition);
     }
@@ -985,11 +1327,11 @@
       position: relative;
       min-height: 420px;
       aspect-ratio: 4/3;
-      background: #050506;
+      background: #050507;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
@@ -1036,142 +1378,376 @@
       position: absolute;
       top: 1rem;
       right: 1rem;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: rgba(0,0,0,0.65);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
+      background: rgba(20, 20, 24, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f5f5f7;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       line-height: 1;
       transition:
         background var(--transition-fast),
-        transform var(--transition-fast);
+        transform var(--transition-fast),
+        border-color var(--transition-fast);
     }
 
     .cert-modal-close:hover {
-      background: rgba(255,94,87,0.35);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
       transform: rotate(90deg);
     }
 
     .cert-modal-body {
-      padding: 1.8rem 2rem 2.2rem;
+      padding: 1.9rem 2.2rem 2.2rem;
     }
 
     .cert-modal-body .cert-tag {
-      margin-bottom: .8rem;
+      margin-bottom: .9rem;
       display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .36rem .88rem;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f5f5f7;
+    }
+
+    .cert-modal-body .cert-tag.is-award {
+      color: #ffd60a;
+      background: rgba(255, 214, 10, 0.1);
+      border-color: rgba(255, 214, 10, 0.35);
     }
 
     .cert-modal-body h3 {
-      font-size: 1.3rem;
-      margin-bottom: .3rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f5f5f7;
+      margin-bottom: .35rem;
     }
 
     .cert-modal-body p.cert-issuer {
-      color: var(--accent-2);
+      color: #a1a1a6;
       font-size: .88rem;
       font-weight: 600;
-      margin-bottom: .9rem;
+      margin-bottom: .95rem;
     }
 
     .cert-modal-body p.cert-desc {
-      color: var(--text-muted);
+      color: #b4b4bc;
       font-size: .95rem;
       line-height: 1.75;
     }
 
     .cert-modal-actions {
-      margin-top: 1.5rem;
+      margin-top: 1.6rem;
       display: flex;
       gap: .8rem;
       flex-wrap: wrap;
     }
 
+    .cert-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .84rem 1.65rem;
+      border-radius: 980px;
+      background: #f5f5f7;
+      color: #000000;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+
+    .cert-modal-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.16);
+    }
+
 
     /* =========================================================
-       TRAYECTORIA
+       TRAYECTORIA — LÍNEA DE TIEMPO VERTICAL ESTILO APPLE
     ========================================================= */
 
-    .timeline {
-      max-width: 720px;
+    .trayectoria-section {
+      background:
+        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%),
+        #050507 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tl-vertical {
+      position: relative;
+      max-width: 1080px;
       margin: 0 auto;
-      position: relative;
-      padding-left: 2.2rem;
-      border-left: 2px solid rgba(255,255,255,0.12);
+      padding: 1rem 0 2rem;
     }
 
-    .timeline-item {
-      position: relative;
-      padding-bottom: 2.6rem;
-    }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .timeline-item::before {
-      content: '';
+    /* Eje central */
+    .tl-spine-track {
       position: absolute;
-      left: -2.42rem;
-      top: 4px;
-      width: 14px;
-      height: 14px;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .tl-spine-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.85) 85%, #ffffff 100%);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      transition: height .12s linear;
+    }
+
+    .tl-spine-fill::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--accent-gradient);
-      box-shadow: 0 0 0 4px rgba(255,94,87,0.18);
-      transition: box-shadow var(--transition);
+      background: #ffffff;
+      transform: translateX(-50%);
+      box-shadow: 0 0 16px 4px rgba(255, 255, 255, 0.65);
     }
 
-    .timeline-item:hover::before {
-      box-shadow: 0 0 0 7px rgba(255,94,87,0.28);
+    .tl-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 76px 1fr;
+      align-items: center;
+      margin-bottom: 4.2rem;
+      z-index: 2;
     }
 
-    .timeline-item .tag {
-      color: var(--accent-2);
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: 1px;
+    .tl-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Nodo central sobre la línea */
+    .tl-node-wrap {
+      grid-column: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .tl-node-ring {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0a0a0d;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      transition:
+        transform .45s var(--ease),
+        background .45s var(--ease),
+        border-color .45s var(--ease),
+        box-shadow .45s var(--ease);
+    }
+
+    .tl-row.is-lit .tl-node-ring {
+      background: #f5f5f7;
+      border-color: #ffffff;
+      transform: scale(1.22);
+      box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.1),
+        0 0 24px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Año / Hito gigante opuesto a la tarjeta */
+    .tl-year-col {
+      display: flex;
+      align-items: center;
+      padding: 0 1.4rem;
+    }
+
+    .tl-row--right .tl-year-col {
+      grid-column: 1;
+      grid-row: 1;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .tl-row--left .tl-year-col {
+      grid-column: 3;
+      grid-row: 1;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .tl-year-giant {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.14);
+      transition: color .55s var(--ease), transform .55s var(--ease), text-shadow .55s var(--ease);
+      user-select: none;
+    }
+
+    .tl-row.is-lit .tl-year-giant {
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 12px 35px rgba(255, 255, 255, 0.12);
+    }
+
+    .tl-year-sub {
+      display: block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .16em;
       text-transform: uppercase;
+      color: #6e6e73;
+      margin-top: .45rem;
+      transition: color .45s ease;
     }
 
-    .timeline-item h3 {
-      margin: .4rem 0 .5rem;
-      font-size: 1.15rem;
+    .tl-row.is-lit .tl-year-sub {
+      color: #a1a1a6;
     }
 
-    .timeline-item p {
-      color: var(--text-muted);
+    /* Tarjeta Apple Titanium */
+    .tl-card-col {
+      padding: 0 1.4rem;
+    }
+
+    .tl-row--right .tl-card-col {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .tl-row--left .tl-card-col {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .tl-card {
+      position: relative;
+      background: linear-gradient(155deg, #131317 0%, #09090b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.6);
+      border-radius: 24px;
+      padding: 1.75rem 1.85rem;
+      overflow: hidden;
+      --tx: 50%;
+      --ty: 40%;
+      transition:
+        transform .4s var(--ease),
+        border-color .4s var(--ease),
+        box-shadow .4s var(--ease);
+    }
+
+    .tl-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle 280px at var(--tx) var(--ty),
+        rgba(255, 255, 255, 0.075),
+        transparent 68%
+      );
+      opacity: 0;
+      transition: opacity .4s var(--ease);
+      pointer-events: none;
+    }
+
+    .tl-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 30px 75px rgba(0, 0, 0, 0.78);
+    }
+
+    .tl-card:hover::before {
+      opacity: 1;
+    }
+
+    .tl-row.is-lit .tl-card {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .tl-card-kicker {
+      display: inline-block;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #86868b;
+      margin-bottom: .55rem;
+    }
+
+    .tl-card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f5f5f7;
+      margin-bottom: .5rem;
+      line-height: 1.25;
+    }
+
+    .tl-card p {
       font-size: .92rem;
-      line-height: 1.6;
-      max-width: 520px;
+      line-height: 1.62;
+      color: #a1a1a6;
+      margin-bottom: 1rem;
     }
 
-    .timeline-item a.timeline-link {
+    .tl-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .tl-card-tags span {
+      font-size: .7rem;
+      font-weight: 600;
+      color: #d2d2d7;
+      padding: .28rem .72rem;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tl-card-link {
       display: inline-flex;
       align-items: center;
       gap: .35rem;
-      margin-top: .6rem;
-      color: var(--accent-2);
-      font-size: .85rem;
-      font-weight: 700;
+      margin-top: .85rem;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #f5f5f7;
       text-decoration: none;
-      transition: gap var(--transition-fast), color var(--transition-fast);
+      transition: opacity .25s ease, transform .25s ease;
     }
 
-    .timeline-item a.timeline-link:hover {
-      gap: .6rem;
-      color: #fff;
-    }
-
-    .timeline-item a.timeline-link svg {
-      width: 12px;
-      height: 12px;
-      fill: currentColor;
+    .tl-card-link:hover {
+      opacity: .8;
+      transform: translateX(3px);
     }
 
 
@@ -1224,44 +1800,62 @@
        RESPONSIVE
     ========================================================= */
 
-    @media (max-width: 800px) {
+    @media (max-width: 860px) {
 
-      .vexum-card {
-        flex-direction: column;
+      .vexum-hero-card {
+        grid-template-columns: 1fr;
       }
 
-      .vexum-brand {
-        width: 100%;
-        height: 160px;
+      .vexum-hero-stage {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        min-height: 310px;
       }
 
-      .vexum-content {
-        padding: 2.2rem 1.6rem;
+      .vexum-stat-card {
+        grid-column: span 12;
       }
 
-      .certificate-image {
-    height: 430px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background:
-        radial-gradient(
-            circle at 30% 20%,
-            rgba(255,255,255,.09),
-            transparent 45%
-        ),
-        linear-gradient(
-            135deg,
-            #171717,
-            #080808
-        );
-}
+      .tl-spine-track {
+        left: 18px;
+      }
+
+      .tl-row {
+        grid-template-columns: 38px 1fr;
+        row-gap: .55rem;
+        margin-bottom: 2.8rem;
+      }
+
+      .tl-node-wrap {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+        padding-top: .35rem;
+      }
+
+      .tl-row--right .tl-year-col,
+      .tl-row--left .tl-year-col {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 0 0 0 .9rem;
+      }
+
+      .tl-year-giant {
+        font-size: 2rem;
+      }
+
+      .tl-row--right .tl-card-col,
+      .tl-row--left .tl-card-col {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 0 0 0 .9rem;
+      }
 
       .cert-gallery-fade-left,
       .cert-gallery-fade-right {
-        width: 35px;
+        width: 40px;
       }
     }
 
@@ -1271,20 +1865,13 @@
         gap: 1.6rem;
       }
 
+      .cert-stage-3d {
+        height: 310px;
+      }
+
       .certificate-item {
-        flex-basis: 88vw;
-      }
-
-      .certificate-image {
-        height: 260px;
-      }
-
-      .certificate-info {
-        padding: 1.4rem;
-      }
-
-      .certificate-info-top {
-        flex-direction: column;
+        width: min(400px, 80vw);
+        height: 255px;
       }
 
       .cert-modal-media {
@@ -1298,8 +1885,21 @@
         padding: 1.4rem 1.3rem 1.8rem;
       }
 
-      .certificate-image {
-        height: 220px;
+      .cert-stage-3d {
+        height: 265px;
+      }
+
+      .certificate-item {
+        height: 215px;
+      }
+
+      .cert-controls-bar {
+        gap: .65rem;
+      }
+
+      .cert-nav-btn {
+        padding: .55rem .95rem;
+        font-size: .76rem;
       }
     }
   </style>
@@ -1344,6 +1944,13 @@
 
   <section class="hero" id="hero">
 
+    <div class="hero-photo-stage" id="heroPhotoStage">
+      <img class="hero-photo-dim" src="assets/img/yojan-hero.jpg" alt="Yojan Alexander Manosalva Peralta">
+      <img class="hero-photo-lit" src="assets/img/yojan-hero.jpg" alt="" aria-hidden="true">
+      <div class="hero-photo-sheen" aria-hidden="true"></div>
+      <div class="hero-photo-vignette" aria-hidden="true"></div>
+    </div>
+
     <div class="hero-content" data-parallax="6">
 
       <p class="section-eyebrow"
@@ -1354,18 +1961,12 @@
 
       <h1 data-reveal="up"
           style="--reveal-delay:80ms">
-        Diseño y construyo experiencias digitales con intención
+        Ingeniería de software e IA aplicada
       </h1>
 
       <p data-reveal="up"
          style="--reveal-delay:180ms">
-        Soy Yojan Alexander Manosalva Peralta, estudiante de Ingeniería
-        Informática en la Universidad Peruana Cayetano Heredia (UPCH).
-        Mi pasión más grande es el desarrollo web y el diseño de experiencias
-        digitales, pero no me quedo solo ahí: también me muevo con soltura
-        en backend, bases de datos y servicios cloud como AWS. Me gusta
-        entender el proyecto de punta a punta, desde cómo se ve hasta cómo
-        funciona por dentro.
+        Soy Yojan Alexander Manosalva Peralta, estudiante de Ingeniería Informática en la UPCH. Integro desarrollo Full Stack (interfaces, backend, APIs y bases de datos) con diseño UX/UI e Inteligencia Artificial para crear productos digitales y sistemas inteligentes escalables que conecten la tecnología con necesidades reales.
       </p>
 
 
@@ -1374,29 +1975,29 @@
         <div class="detail-box"
              data-reveal="up"
              style="--reveal-delay:220ms">
-          <span>Ingeniería Informática</span>
-          <small>Univ. Peruana Cayetano Heredia</small>
+          <span>IA &amp; Sistemas Inteligentes</span>
+          <small>Investigación e integración con software</small>
         </div>
 
         <div class="detail-box"
              data-reveal="up"
              style="--reveal-delay:260ms">
-          <span>Desarrollador Front-End</span>
-          <small>HTML · CSS · JavaScript</small>
+          <span>Desarrollo Full Stack</span>
+          <small>Interfaces · Backend · APIs &amp; Bases de datos</small>
         </div>
 
         <div class="detail-box"
              data-reveal="up"
              style="--reveal-delay:300ms">
-          <span>Backend &amp; Cloud</span>
-          <small>Python · SQL/MySQL · AWS</small>
+          <span>Diseño UX/UI &amp; Automatización</span>
+          <small>Apps web, móviles y tecnologías emergentes</small>
         </div>
 
         <div class="detail-box"
              data-reveal="up"
              style="--reveal-delay:340ms">
-          <span>Diseñador UI/UX</span>
-          <small>Interfaces claras y funcionales</small>
+          <span>Ingeniería Informática</span>
+          <small>Univ. Peruana Cayetano Heredia</small>
         </div>
 
         <div class="detail-box"
@@ -1432,89 +2033,89 @@
        VEXUM
   ========================================================= -->
 
-  <section class="section">
+  <section class="section vexum-section">
 
-    <div class="section-head" data-reveal="up">
-
-      <p class="section-eyebrow">
-        Emprendimiento
-      </p>
-
-      <h2>Vexum</h2>
-
-      <p>
-        Mi proyecto como fundador, todavía dando sus primeros pasos.
-      </p>
-
+    <div class="vexum-header" data-reveal="up">
+      <p class="vexum-kicker">Emprendimiento · Fundador</p>
+      <img class="vexum-header-logo" src="assets/img/vexum-logo.png" alt="VEXUM — Estudio de Ingeniería de Software">
+      <p class="vexum-header-sub">Estudio de Ingeniería de Software</p>
     </div>
 
+    <div class="vexum-bento">
 
-    <div class="vexum-card" data-reveal="zoom">
+      <div class="vexum-hero-card" id="vexumHeroCard" data-reveal="zoom">
 
-      <div class="vexum-brand">
-        <span class="vexum-wordmark">Vexum</span>
+        <div class="vexum-hero-copy">
+          <div class="vexum-status-pill">
+            <span class="vexum-status-dot"></span>
+            Estudio activo · Sin intermediarios
+          </div>
+
+          <h3>Construimos el software que tu idea necesita para existir.</h3>
+
+          <p>
+            Vexum es el estudio de ingeniería de software que fundé junto a un
+            equipo de ingenieros informáticos. Diseñamos y desarrollamos páginas
+            web, aplicativos móviles y sistemas a medida — ejecutados de principio
+            a fin con rigor técnico y estética de producto.
+          </p>
+
+          <div class="vexum-actions">
+            <a class="vx-btn-apple"
+               href="https://vexum-q0hk.onrender.com"
+               target="_blank"
+               rel="noopener">
+              Visitar Vexum
+              <svg viewBox="0 0 24 24">
+                <path d="M13 5l7 7-7 7-1.4-1.4L16.2 13H4v-2h12.2l-4.6-4.6z"/>
+              </svg>
+            </a>
+
+            <a class="vx-btn-ghost" href="contact.html">
+              Hablemos de Vexum ›
+            </a>
+          </div>
+        </div>
+
+        <div class="vexum-hero-stage">
+          <div class="vexum-ring vexum-ring-1" aria-hidden="true"></div>
+          <div class="vexum-ring vexum-ring-2" aria-hidden="true"></div>
+
+          <div class="vexum-icon-3d" id="vexumIcon3d">
+            <img src="assets/img/vexum-icon.png" alt="Emblema 3D de Vexum">
+          </div>
+          <div class="vexum-stage-shadow" aria-hidden="true"></div>
+
+          <div class="vexum-stage-chips">
+            <span class="vexum-chip"><span class="vexum-chip-check">✓</span> Deploy exitoso</span>
+            <span class="vexum-chip">Sprint entregado a tiempo</span>
+          </div>
+        </div>
+
       </div>
 
-      <div class="vexum-content">
-
-        <div class="badge-row">
-          <span>Etapa inicial</span>
-          <span>Fundador</span>
+      <div class="vexum-stat-card" data-reveal="up">
+        <div class="vexum-stat-num">30+</div>
+        <div>
+          <h4 class="vexum-stat-title">Proyectos entregados</h4>
+          <p class="vexum-stat-desc">Páginas web, aplicaciones móviles y sistemas a medida en producción.</p>
         </div>
+      </div>
 
-        <h2>
-          Construyendo Vexum desde cero
-        </h2>
-
-        <p class="desc">
-          Vexum es la startup que estoy levantando como fundador.
-          Está en una etapa muy temprana: sigo iterando sobre la idea,
-          el producto y la experiencia, así que lo que vas a ver hoy
-          es apenas el comienzo de algo que planeo seguir construyendo
-          con calma y criterio.
-        </p>
-
-        <ul class="vexum-stage-list">
-
-          <li>
-            <span class="pulse-dot"></span>
-            En desarrollo activo
-          </li>
-
-          <li>
-            <span class="pulse-dot"></span>
-            Validando el producto
-          </li>
-
-          <li>
-            <span class="pulse-dot"></span>
-            Abierto a primeros usuarios y feedback
-          </li>
-
-        </ul>
-
-        <div class="vexum-actions">
-
-          <a class="btn btn-solid"
-             href="https://vexum-q0hk.onrender.com"
-             target="_blank"
-             rel="noopener">
-
-            Visitar Vexum
-
-            <svg viewBox="0 0 24 24">
-              <path d="M13 5l7 7-7 7-1.4-1.4L16.2 13H4v-2h12.2l-4.6-4.6z"/>
-            </svg>
-
-          </a>
-
-          <a class="btn btn-outline"
-             href="contact.html">
-            Hablemos de Vexum
-          </a>
-
+      <div class="vexum-stat-card" data-reveal="up" style="--reveal-delay:80ms">
+        <div class="vexum-stat-num">6 Áreas</div>
+        <div>
+          <h4 class="vexum-stat-title">Ingeniería integral</h4>
+          <p class="vexum-stat-desc">Diseño UX/UI, frontend, backend, móvil, bases de datos y arquitectura cloud.</p>
         </div>
+      </div>
 
+      <div class="vexum-stat-card" data-reveal="up" style="--reveal-delay:160ms">
+        <div class="vexum-stat-num">100%</div>
+        <div>
+          <h4 class="vexum-stat-title">Ejecución directa</h4>
+          <p class="vexum-stat-desc">Trabajo remoto ágil y comunicación directa con ingeniería, sin intermediarios.</p>
+        </div>
       </div>
 
     </div>
@@ -1539,8 +2140,8 @@
       </h2>
 
       <p>
-        No se trata solo de las herramientas que conozco,
-        sino de cómo las combino para construir experiencias.
+        Combino Inteligencia Artificial aplicada, arquitectura Full Stack y diseño UX
+        para construir soluciones completas de principio a fin.
       </p>
 
     </div>
@@ -1551,56 +2152,56 @@
 
         <div class="skills-track" id="skillsTrack">
 
-          <!-- HTML -->
+          <!-- IA APLICADA -->
           <div class="skill-node is-active"
-               data-skill="html"
+               data-skill="ia"
                data-index="01">
 
             <span class="skill-node-index">01</span>
 
             <div class="skill-node-icon">
               <svg viewBox="0 0 24 24">
-                <path d="M4 3l1.6 17L12 22l6.4-2L20 3H4z"/>
-                <path d="M8 7h8M8.5 11h7M9 15h6"/>
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                <circle cx="12" cy="12" r="4"/>
               </svg>
             </div>
 
             <span class="skill-node-name">
-              HTML5 &amp; CSS3
+              IA Aplicada &amp; LLMs
             </span>
 
           </div>
 
-          <!-- JAVASCRIPT -->
+          <!-- PYTHON & BACKEND -->
           <div class="skill-node"
-               data-skill="javascript"
+               data-skill="python"
                data-index="02">
 
             <span class="skill-node-index">02</span>
+
+            <div class="skill-node-icon">
+              <span>Py</span>
+            </div>
+
+            <span class="skill-node-name">
+              Python &amp; Backend
+            </span>
+
+          </div>
+
+          <!-- FRONTEND & JAVASCRIPT -->
+          <div class="skill-node"
+               data-skill="javascript"
+               data-index="03">
+
+            <span class="skill-node-index">03</span>
 
             <div class="skill-node-icon">
               <span>JS</span>
             </div>
 
             <span class="skill-node-name">
-              JavaScript
-            </span>
-
-          </div>
-
-          <!-- C -->
-          <div class="skill-node"
-               data-skill="c"
-               data-index="03">
-
-            <span class="skill-node-index">03</span>
-
-            <div class="skill-node-icon">
-              <span>C</span>
-            </div>
-
-            <span class="skill-node-name">
-              Programación en C
+              Frontend &amp; JavaScript
             </span>
 
           </div>
@@ -1620,65 +2221,7 @@
             </div>
 
             <span class="skill-node-name">
-              Diseño de Interfaces
-            </span>
-
-          </div>
-
-          <!-- GIT -->
-          <div class="skill-node"
-               data-skill="git"
-               data-index="05">
-
-            <span class="skill-node-index">05</span>
-
-            <div class="skill-node-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="5" r="2.4"/>
-                <circle cx="6" cy="19" r="2.4"/>
-                <circle cx="18" cy="19" r="2.4"/>
-                <path d="M12 7.4V14M12 14L7.6 17M12 14l4.4 3"/>
-              </svg>
-            </div>
-
-            <span class="skill-node-name">
-              Control de versiones
-            </span>
-
-          </div>
-
-          <!-- INNOVACIÓN -->
-          <div class="skill-node"
-               data-skill="innovation"
-               data-index="06">
-
-            <span class="skill-node-index">06</span>
-
-            <div class="skill-node-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 3l2.6 5.8L21 9.6l-4.4 4.1L17.8 20 12 16.8 6.2 20l1.2-6.3L3 9.6l6.4-.8L12 3z"/>
-              </svg>
-            </div>
-
-            <span class="skill-node-name">
-              Innovación y creatividad
-            </span>
-
-          </div>
-
-          <!-- PYTHON -->
-          <div class="skill-node"
-               data-skill="python"
-               data-index="07">
-
-            <span class="skill-node-index">07</span>
-
-            <div class="skill-node-icon">
-              <span>Py</span>
-            </div>
-
-            <span class="skill-node-name">
-              Python &amp; Backend
+              Diseño UX/UI
             </span>
 
           </div>
@@ -1686,9 +2229,9 @@
           <!-- DATABASE -->
           <div class="skill-node"
                data-skill="database"
-               data-index="08">
+               data-index="05">
 
-            <span class="skill-node-index">08</span>
+            <span class="skill-node-index">05</span>
 
             <div class="skill-node-icon">
               <svg viewBox="0 0 24 24">
@@ -1707,9 +2250,9 @@
           <!-- AWS -->
           <div class="skill-node"
                data-skill="aws"
-               data-index="09">
+               data-index="06">
 
-            <span class="skill-node-index">09</span>
+            <span class="skill-node-index">06</span>
 
             <div class="skill-node-icon">
               <svg viewBox="0 0 24 24">
@@ -1719,6 +2262,67 @@
 
             <span class="skill-node-name">
               AWS &amp; Cloud
+            </span>
+
+          </div>
+
+          <!-- HTML -->
+          <div class="skill-node"
+               data-skill="html"
+               data-index="07">
+
+            <span class="skill-node-index">07</span>
+
+            <div class="skill-node-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 3l1.6 17L12 22l6.4-2L20 3H4z"/>
+                <path d="M8 7h8M8.5 11h7M9 15h6"/>
+              </svg>
+            </div>
+
+            <span class="skill-node-name">
+              HTML5 &amp; CSS3
+            </span>
+
+          </div>
+
+          <!-- APIS & INTEGRACIONES -->
+          <div class="skill-node"
+               data-skill="apis"
+               data-index="08">
+
+            <span class="skill-node-index">08</span>
+
+            <div class="skill-node-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>
+              </svg>
+            </div>
+
+            <span class="skill-node-name">
+              APIs &amp; Integraciones
+            </span>
+
+          </div>
+
+          <!-- GIT -->
+          <div class="skill-node"
+               data-skill="git"
+               data-index="09">
+
+            <span class="skill-node-index">09</span>
+
+            <div class="skill-node-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="5" r="2.4"/>
+                <circle cx="6" cy="19" r="2.4"/>
+                <circle cx="18" cy="19" r="2.4"/>
+                <path d="M12 7.4V14M12 14L7.6 17M12 14l4.4 3"/>
+              </svg>
+            </div>
+
+            <span class="skill-node-name">
+              Git &amp; Flujo Ágil
             </span>
 
           </div>
@@ -1740,7 +2344,7 @@
             </div>
 
             <span class="skill-node-name">
-              Habilidades blandas
+              Liderazgo &amp; Producto
             </span>
 
           </div>
@@ -1759,21 +2363,21 @@
       <div class="skill-detail" id="skillDetail">
 
         <span class="skill-detail-kicker" id="skillKicker">
-          Stack principal
+          Enfoque principal
         </span>
 
         <h3 id="skillTitle">
-          HTML5 &amp; CSS3
+          IA Aplicada &amp; LLMs
         </h3>
 
         <p id="skillDescription">
-          Maquetación semántica, animaciones y diseño responsivo desde cero.
+          Diseño e integración de asistentes clínicos con Inteligencia Artificial, flujos conversacionales con LLMs y automatización aplicada a problemas reales.
         </p>
 
         <div class="skill-detail-meta">
           <span class="skill-detail-meta-line"></span>
           Nivel de dominio
-          <strong id="skillLevel">90%</strong>
+          <strong id="skillLevel">86%</strong>
           <span class="skill-detail-meta-line"></span>
         </div>
 
@@ -1831,312 +2435,89 @@
         <div class="cert-gallery-fade-left"></div>
         <div class="cert-gallery-fade-right"></div>
 
+        <div class="cert-stage-3d" id="certStage3d" tabindex="0" aria-label="Carrusel 3D de certificaciones">
+          <div class="cert-ring-3d" id="certRing3d">
 
-        <div class="cert-gallery-track" id="certGalleryTrack">
-
-
-          <!-- =================================================
-               CERTIFICADO 1
-          ================================================= -->
-
-          <article class="certificate-item"
-                   data-cert-trigger="hydronex">
-
-            <div class="certificate-image">
-
-              <img
-                src="assets/img/cayetano.jpg"
-                alt="Constancia Prototipos RUNAYAY — Hydronex"
-                onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');"
-              />
-
-            </div>
-
-
-            <div class="certificate-info">
-
-              <div class="certificate-info-top">
-
-                <h3>
-                  Prototipos RUNAYAY — Hydronex
-                </h3>
-
-                <span class="certificate-tag">
-                  🏆 3er puesto
-                </span>
-
+            <!-- CERTIFICADO 1: HYDRONEX -->
+            <article class="certificate-item" data-cert-trigger="hydronex" aria-label="Prototipos RUNAYAY — Hydronex">
+              <div class="certificate-image">
+                <img src="assets/img/cayetano.jpg" alt="Constancia Prototipos RUNAYAY — Hydronex"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
               </div>
+            </article>
 
-              <div class="certificate-issuer">
-                Vicerrectorado de Investigación · UPCH
+            <!-- CERTIFICADO 2: FACILITADOR IA -->
+            <article class="certificate-item" data-cert-trigger="facilitador" aria-label="Facilitador: Informática e IA">
+              <div class="certificate-image">
+                <img src="assets/img/constancia-facilitador.png" alt="Constancia de Facilitador — Habilidades Informáticas e IA"
+                     style="object-position: 50% 14%;"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
               </div>
+            </article>
 
-              <p>
-                Reconocimiento por el tercer puesto obtenido
-                con Hydronex, desarrollado en equipo de 3.
-              </p>
-
-              <button class="certificate-view"
-                      type="button">
-
-                <span>
-                  Ver constancia
-                </span>
-
-                <span>
-                  →
-                </span>
-
-              </button>
-
-            </div>
-
-          </article>
-
-
-          <!-- =================================================
-               CERTIFICADO 2
-          ================================================= -->
-
-          <article class="certificate-item"
-                   data-cert-trigger="scrum">
-
-            <div class="certificate-image">
-
-              <img
-                src="assets/img/img.png"
-                alt="Certificado Fundamentos de Scrum"
-                onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');"
-              />
-
-            </div>
-
-
-            <div class="certificate-info">
-
-              <div class="certificate-info-top">
-
-                <h3>
-                  Fundamentos de Scrum
-                </h3>
-
-                <span class="certificate-tag">
-                  Certificado
-                </span>
-
+            <!-- CERTIFICADO 3: REMOTE WORK -->
+            <article class="certificate-item" data-cert-trigger="remotework" aria-label="Remote Work Professional (RWPC)">
+              <div class="certificate-image">
+                <img src="assets/img/cert-remote-work.png" alt="Certificado Remote Work Professional RWPC"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
               </div>
+            </article>
 
-              <div class="certificate-issuer">
-                Metodologías ágiles
+            <!-- CERTIFICADO 4: AWS -->
+            <article class="certificate-item" data-cert-trigger="aws" aria-label="Amazon Web Services">
+              <div class="certificate-image">
+                <img src="assets/img/img_2.png" alt="Certificado Amazon Web Services"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
               </div>
+            </article>
 
-              <p>
-                Formación en roles, ceremonias y trabajo iterativo
-                dentro de equipos ágiles.
-              </p>
-
-              <button class="certificate-view"
-                      type="button">
-
-                <span>
-                  Ver certificado
-                </span>
-
-                <span>
-                  →
-                </span>
-
-              </button>
-
-            </div>
-
-          </article>
-
-
-          <!-- =================================================
-               CERTIFICADO 3
-          ================================================= -->
-
-          <article class="certificate-item"
-                   data-cert-trigger="aws">
-
-            <div class="certificate-image">
-
-              <img
-                src="assets/img/img_2.png"
-                alt="Certificado Amazon Web Services"
-                onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');"
-              />
-            </div>
-
-
-            <div class="certificate-info">
-
-              <div class="certificate-info-top">
-
-                <h3>
-                  Amazon Web Services
-                </h3>
-
-                <span class="certificate-tag">
-                  Certificado
-                </span>
-
+            <!-- CERTIFICADO 5: SCRUM -->
+            <article class="certificate-item" data-cert-trigger="scrum" aria-label="Fundamentos de Scrum">
+              <div class="certificate-image">
+                <img src="assets/img/img.png" alt="Certificado Fundamentos de Scrum"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
               </div>
+            </article>
 
-              <div class="certificate-issuer">
-                Cloud computing
+            <!-- CERTIFICADO 6: CONCYTEC -->
+            <article class="certificate-item" data-cert-trigger="concytec" aria-label="Participación en CONCYTEC">
+              <div class="certificate-image">
+                <img src="assets/img/img_1.png" alt="Constancia de participación en CONCYTEC"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
               </div>
+            </article>
 
-              <p>
-                Formación en fundamentos de servicios cloud,
-                cómputo, almacenamiento y despliegue.
-              </p>
-
-              <button class="certificate-view"
-                      type="button">
-
-                <span>
-                  Ver certificado
-                </span>
-
-                <span>
-                  →
-                </span>
-
-              </button>
-
-            </div>
-
-          </article>
-
-
-          <!-- =================================================
-               CERTIFICADO 4
-          ================================================= -->
-
-          <article class="certificate-item"
-                   data-cert-trigger="concytec">
-
-            <div class="certificate-image">
-
-              <img
-                src="assets/img/img_1.png"
-                alt="Constancia de participación en CONCYTEC"
-                onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');"
-              />
-
-            </div>
-
-
-            <div class="certificate-info">
-
-              <div class="certificate-info-top">
-
-                <h3>
-                  Participación en CONCYTEC
-                </h3>
-
-                <span class="certificate-tag">
-                  Constancia
-                </span>
-
+            <!-- CERTIFICADO 7: PRONABEC -->
+            <article class="certificate-item" data-cert-trigger="pronabec" aria-label="Voluntariado con becarios PRONABEC">
+              <div class="certificate-image">
+                <img src="assets/img/img_3.png" alt="Constancia de voluntariado PRONABEC"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
               </div>
+            </article>
 
-              <div class="certificate-issuer">
-                Consejo Nacional de Ciencia, Tecnología e Innovación Tecnológica
-              </div>
-
-              <p>
-                Participación en actividades relacionadas con
-                ciencia, tecnología e innovación.
-              </p>
-
-              <button class="certificate-view"
-                      type="button">
-
-                <span>
-                  Ver constancia
-                </span>
-
-                <span>
-                  →
-                </span>
-
-              </button>
-
-            </div>
-
-          </article>
-
-
-          <!-- =================================================
-               CERTIFICADO 5
-          ================================================= -->
-
-          <article class="certificate-item"
-                   data-cert-trigger="pronabec">
-
-            <div class="certificate-image">
-
-              <img
-                src="assets/img/img_3.png"
-                alt="Constancia de voluntariado PRONABEC"
-                onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');"
-              />
-
-            </div>
-
-
-            <div class="certificate-info">
-
-              <div class="certificate-info-top">
-
-                <h3>
-                  Voluntariado con becarios
-                </h3>
-
-                <span class="certificate-tag">
-                  Voluntariado
-                </span>
-
-              </div>
-
-              <div class="certificate-issuer">
-                PRONABEC
-              </div>
-
-              <p>
-                Experiencia de voluntariado apoyando a alumnos
-                becarios de PRONABEC.
-              </p>
-
-              <button class="certificate-view"
-                      type="button">
-
-                <span>
-                  Ver constancia
-                </span>
-
-                <span>
-                  →
-                </span>
-
-              </button>
-
-            </div>
-
-          </article>
-
-
+          </div>
         </div>
 
       </div>
 
+      <div class="cert-controls-bar">
+        <button class="cert-nav-btn" id="certPrevBtn" type="button" aria-label="Certificado anterior">
+          ← Anterior
+        </button>
+
+        <div class="cert-dots-wrap">
+          <div class="cert-dots" id="certDots"></div>
+          <span class="cert-counter" id="certCounter">01 / 07</span>
+        </div>
+
+        <button class="cert-nav-btn" id="certNextBtn" type="button" aria-label="Siguiente certificado">
+          Siguiente →
+        </button>
+      </div>
 
       <div class="cert-gallery-hint">
         <span></span>
-        Desliza para explorar mis reconocimientos
+        Usa los botones, arrastra o haz clic en cualquier tarjeta para girar en 3D
         <span></span>
       </div>
 
@@ -2146,138 +2527,160 @@
 
 
   <!-- =========================================================
-       TRAYECTORIA
+       TRAYECTORIA — LÍNEA DE TIEMPO VERTICAL ESTILO APPLE
   ========================================================= -->
 
-  <section class="section">
+  <section class="section trayectoria-section" id="trayectoria">
 
     <div class="section-head" data-reveal="up">
-
-      <p class="section-eyebrow">
-        Camino recorrido
-      </p>
-
-      <h2>
-        Mi trayectoria
-      </h2>
-
-      <p>
-        Un vistazo a mi formación y evolución como desarrollador
-        y fundador.
-      </p>
-
+      <p class="section-eyebrow">Camino recorrido</p>
+      <h2>Mi trayectoria</h2>
+      <p>De mi ingreso como becario PRONABEC a construir soluciones de Inteligencia Artificial y liderar Vexum.</p>
     </div>
 
+    <div class="tl-vertical" id="tlVertical">
 
-    <div class="timeline">
-
-
-      <div class="timeline-item" data-reveal="left">
-
-        <span class="tag">
-          Actualidad
-        </span>
-
-        <h3>
-          Ingeniería Informática — UPCH
-        </h3>
-
-        <p>
-          Estudiante en la Universidad Peruana Cayetano Heredia,
-          profundizando en desarrollo web, backend, bases de datos
-          y buenas prácticas de diseño de software.
-        </p>
-
+      <div class="tl-spine-track" aria-hidden="true">
+        <div class="tl-spine-fill" id="tlSpineFill"></div>
       </div>
 
-
-      <div class="timeline-item" data-reveal="right">
-
-        <span class="tag">
-          Logro académico
-        </span>
-
-        <h3>
-          3er puesto — Prototipos RUNAYAY (Hydronex)
-        </h3>
-
-        <p>
-          Junto a mi equipo de 3 desarrollamos Hydronex,
-          un atrapanieblas para recolectar agua en Villa María
-          del Triunfo, y obtuvimos el tercer puesto en el concurso
-          Prototipos RUNAYAY, organizado por el Vicerrectorado de
-          Investigación de la UPCH.
-        </p>
-
+      <!-- 2022 -->
+      <div class="tl-row tl-row--right is-lit">
+        <div class="tl-year-col" data-reveal="left">
+          <div>
+            <span class="tl-year-giant">2022</span>
+            <span class="tl-year-sub">Inicio universitario</span>
+          </div>
+        </div>
+        <div class="tl-node-wrap"><span class="tl-node-ring"></span></div>
+        <div class="tl-card-col" data-reveal="right">
+          <article class="tl-card">
+            <span class="tl-card-kicker">Beca PRONABEC · UPCH</span>
+            <h3>Ingreso a Ingeniería Informática</h3>
+            <p>Ingreso como becario de PRONABEC a la Universidad Peruana Cayetano Heredia para iniciar mi carrera en Ingeniería Informática.</p>
+            <div class="tl-card-tags">
+              <span>Becario PRONABEC</span>
+              <span>UPCH</span>
+            </div>
+          </article>
+        </div>
       </div>
 
-
-      <div class="timeline-item" data-reveal="left">
-
-        <span class="tag">
-          Emprendimiento
-        </span>
-
-        <h3>
-          Fundador de Vexum
-        </h3>
-
-        <p>
-          Levantando Vexum desde cero: una startup en etapa inicial
-          en la que estoy validando producto, diseño y primeros usuarios.
-        </p>
-
-        <a class="timeline-link"
-           href="https://vexum-q0hk.onrender.com"
-           target="_blank"
-           rel="noopener">
-
-          Visitar Vexum
-
-          <svg viewBox="0 0 24 24">
-            <path d="M13 5l7 7-7 7-1.4-1.4L16.2 13H4v-2h12.2l-4.6-4.6z"/>
-          </svg>
-
-        </a>
-
+      <!-- 2024 -->
+      <div class="tl-row tl-row--left">
+        <div class="tl-year-col" data-reveal="right">
+          <div>
+            <span class="tl-year-giant">2024</span>
+            <span class="tl-year-sub">Innovación &amp; Premio</span>
+          </div>
+        </div>
+        <div class="tl-node-wrap"><span class="tl-node-ring"></span></div>
+        <div class="tl-card-col" data-reveal="left">
+          <article class="tl-card">
+            <span class="tl-card-kicker">Vicerrectorado de Investigación · UPCH</span>
+            <h3>3er puesto — Prototipos RUNAYAY</h3>
+            <p>Reconocimiento con Hydronex: sistema de sensores IoT y plataforma web para el monitoreo inteligente del agua.</p>
+            <div class="tl-card-tags">
+              <span>🏆 3er Puesto</span>
+              <span>Hydronex</span>
+              <span>Scrum</span>
+            </div>
+            <a class="tl-card-link" href="proyectos/hydronex.html">Ver proyecto Hydronex →</a>
+          </article>
+        </div>
       </div>
 
-
-      <div class="timeline-item" data-reveal="right">
-
-        <span class="tag">
-          Proyectos personales
-        </span>
-
-        <h3>
-          Desarrollo de aplicaciones web interactivas
-        </h3>
-
-        <p>
-          Construcción de herramientas propias como gestores de datos,
-          reproductores multimedia y portafolios interactivos.
-        </p>
-
+      <!-- FULL STACK -->
+      <div class="tl-row tl-row--right">
+        <div class="tl-year-col" data-reveal="left">
+          <div>
+            <span class="tl-year-giant">STACK</span>
+            <span class="tl-year-sub">Ingeniería end-to-end</span>
+          </div>
+        </div>
+        <div class="tl-node-wrap"><span class="tl-node-ring"></span></div>
+        <div class="tl-card-col" data-reveal="right">
+          <article class="tl-card">
+            <span class="tl-card-kicker">Desarrollo Integral</span>
+            <h3>Full Stack, Cloud &amp; Diseño UX</h3>
+            <p>Consolidación construyendo productos completos: interfaces UX/UI, lógica backend en Python, SQL/MySQL y despliegue en AWS.</p>
+            <div class="tl-card-tags">
+              <span>Frontend &amp; UX</span>
+              <span>Backend &amp; SQL</span>
+              <span>AWS</span>
+            </div>
+          </article>
+        </div>
       </div>
 
-
-      <div class="timeline-item" data-reveal="left">
-
-        <span class="tag">
-          Aprendizaje continuo
-        </span>
-
-        <h3>
-          Backend, bases de datos y cloud
-        </h3>
-
-        <p>
-          Ampliando mi formación con Python, SQL/MySQL y AWS,
-          además de diseño de interfaces y principios de UI/UX.
-        </p>
-
+      <!-- VEXUM -->
+      <div class="tl-row tl-row--left">
+        <div class="tl-year-col" data-reveal="right">
+          <div>
+            <span class="tl-year-giant">VEXUM</span>
+            <span class="tl-year-sub">Emprendimiento</span>
+          </div>
+        </div>
+        <div class="tl-node-wrap"><span class="tl-node-ring"></span></div>
+        <div class="tl-card-col" data-reveal="left">
+          <article class="tl-card">
+            <span class="tl-card-kicker">Estudio de Software · Fundador</span>
+            <h3>Lanzamiento de Vexum</h3>
+            <p>Fundación de mi estudio de ingeniería de software para diseñar y desarrollar webs, apps móviles y sistemas a medida.</p>
+            <div class="tl-card-tags">
+              <span>Fundador</span>
+              <span>Software a medida</span>
+            </div>
+            <a class="tl-card-link" href="https://vexum-q0hk.onrender.com" target="_blank" rel="noopener">Visitar Vexum ↗</a>
+          </article>
+        </div>
       </div>
 
+      <!-- 2026 -->
+      <div class="tl-row tl-row--right">
+        <div class="tl-year-col" data-reveal="left">
+          <div>
+            <span class="tl-year-giant">2026</span>
+            <span class="tl-year-sub">Oct – Nov 2026</span>
+          </div>
+        </div>
+        <div class="tl-node-wrap"><span class="tl-node-ring"></span></div>
+        <div class="tl-card-col" data-reveal="right">
+          <article class="tl-card">
+            <span class="tl-card-kicker">Docencia &amp; Certificación</span>
+            <h3>Facilitador en IA &amp; Remote Work</h3>
+            <p>Facilitador del taller de habilidades informáticas e IA para docentes (UPCH) y certificación internacional RWPC™.</p>
+            <div class="tl-card-tags">
+              <span>Facilitador UPCH</span>
+              <span>CertiProf RWPC™</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- HOY -->
+      <div class="tl-row tl-row--left">
+        <div class="tl-year-col" data-reveal="right">
+          <div>
+            <span class="tl-year-giant">HOY</span>
+            <span class="tl-year-sub">Enfoque actual</span>
+          </div>
+        </div>
+        <div class="tl-node-wrap"><span class="tl-node-ring"></span></div>
+        <div class="tl-card-col" data-reveal="left">
+          <article class="tl-card">
+            <span class="tl-card-kicker">Pasantía · IA Aplicada &amp; Salud</span>
+            <h3>Clínica Dental Docente — Asistente Clínico con IA</h3>
+            <p>Pasante en la Clínica Dental Docente desarrollando un asistente clínico con Inteligencia Artificial y postulando a un fondo de la facultad de FAMEE, uniendo LLMs y arquitectura Full Stack.</p>
+            <div class="tl-card-tags">
+              <span>Pasantía</span>
+              <span>IA Clínica</span>
+              <span>Fondo FAMEE</span>
+              <span>Full Stack</span>
+            </div>
+          </article>
+        </div>
+      </div>
 
     </div>
 
@@ -2485,12 +2888,20 @@
         image: "assets/img/cayetano.jpg"
       },
 
-      scrum: {
-        title: "Fundamentos de Scrum",
-        issuer: "Metodologías ágiles",
+      facilitador: {
+        title: "Facilitador: Desarrollo de Habilidades Informáticas e IA",
+        issuer: "Facultades de Ciencias e Ingeniería y MVZ · UPCH",
+        tag: "Constancia",
+        desc: "Constancia otorgada por el Decanato de la Universidad Peruana Cayetano Heredia por la participación como facilitador en el taller 'Desarrollo de Habilidades Informáticas e IA para la Educación', dirigido a docentes del Colegio N° 349 – Palao (octubre 2026).",
+        image: "assets/img/constancia-facilitador.png"
+      },
+
+      remotework: {
+        title: "Remote Work Professional Certification (RWPC™)",
+        issuer: "CertiProf® · Trabajo Remoto",
         tag: "Certificado",
-        desc: "Certificado que acredita conocimientos en roles, ceremonias y trabajo iterativo dentro de equipos ágiles de desarrollo de software.",
-        image: "assets/img/img.png"
+        desc: "Certificación internacional que acredita competencias profesionales en trabajo remoto, gestión ágil y colaboración efectiva en equipos distribuidos (ID: FLLWBLQWWDB-RGFFGRRGK-WQWQFKFHFN).",
+        image: "assets/img/cert-remote-work.png"
       },
 
       aws: {
@@ -2499,6 +2910,14 @@
         tag: "Certificado",
         desc: "Certificado en fundamentos de servicios en la nube de AWS: cómputo, almacenamiento y despliegue de aplicaciones.",
         image: "assets/img/img_2.png"
+      },
+
+      scrum: {
+        title: "Fundamentos de Scrum",
+        issuer: "CertiProf® · Metodologías ágiles",
+        tag: "Certificado",
+        desc: "Certificado que acredita conocimientos en roles, ceremonias y trabajo iterativo dentro de equipos ágiles de desarrollo de software.",
+        image: "assets/img/img.png"
       },
 
       concytec: {
@@ -2564,6 +2983,7 @@
 
       certTag.textContent =
         c.tag || "";
+      certTag.classList.toggle("is-award", key === "hydronex");
 
       certTitle.textContent =
         c.title;
@@ -2618,7 +3038,7 @@
           document.createElement("a");
 
         viewBtn.className =
-          "btn btn-solid";
+          "cert-modal-btn";
 
         viewBtn.href =
           c.image;
@@ -2660,188 +3080,270 @@
 
     }
 
+    if (certClose) {
+      certClose.addEventListener("click", closeCertModal);
+    }
+
+    if (certOverlay) {
+      certOverlay.addEventListener("click", function (e) {
+        if (e.target === certOverlay) closeCertModal();
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeCertModal();
+    });
+
 
     /* =========================================================
-       ABRIR CERTIFICADOS
+       CARRUSEL CIRCULAR 3D — CERTIFICADOS
     ========================================================= */
 
-    document
-      .querySelectorAll("[data-cert-trigger]")
-      .forEach(function (el) {
+    const certStage3d = document.getElementById("certStage3d");
+    const certRing3d = document.getElementById("certRing3d");
+    const certCards = certRing3d ? Array.from(certRing3d.querySelectorAll(".certificate-item")) : [];
+    const certPrevBtn = document.getElementById("certPrevBtn");
+    const certNextBtn = document.getElementById("certNextBtn");
+    const certDotsContainer = document.getElementById("certDots");
+    const certCounter = document.getElementById("certCounter");
 
-        el.addEventListener(
-          "click",
-          function () {
+    let activeCertIndex = 0;
+    const totalCerts = certCards.length;
+    let certDots = [];
 
-            openCertModal(
-              el.getAttribute(
-                "data-cert-trigger"
-              )
-            );
+    if (certDotsContainer && totalCerts) {
+      certCards.forEach(function (_, i) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "cert-dot";
+        dot.setAttribute("aria-label", "Ir al certificado " + (i + 1));
+        dot.addEventListener("click", function () {
+          goToCert(i);
+        });
+        certDotsContainer.appendChild(dot);
+        certDots.push(dot);
+      });
+    }
 
-          }
-        );
+    function renderCertCarousel3D() {
+      if (!totalCerts || !certStage3d) return;
 
+      const stageW = certStage3d.clientWidth || 1000;
+      const isCompact = stageW < 700;
+
+      certCards.forEach(function (card, i) {
+        let pos = i - activeCertIndex;
+        if (pos > totalCerts / 2) pos -= totalCerts;
+        if (pos < -totalCerts / 2) pos += totalCerts;
+
+        const absPos = Math.abs(pos);
+        const sign = pos < 0 ? -1 : 1;
+
+        let x = 0;
+        let z = 260;
+        let rotateY = 0;
+        let scale = 1;
+        let opacity = 0;
+        let blurPx = 0;
+        let bright = 1;
+
+        if (absPos === 0) {
+          x = 0;
+          z = 260;
+          rotateY = 0;
+          scale = 1;
+          opacity = 1;
+          blurPx = 0;
+          bright = 1;
+        } else if (absPos === 1) {
+          x = sign * (isCompact ? Math.min(240, stageW * 0.54) : Math.min(480, stageW * 0.40));
+          z = -180;
+          rotateY = sign * (isCompact ? 26 : 30);
+          scale = isCompact ? 0.78 : 0.86;
+          opacity = isCompact ? 0.45 : 0.72;
+          blurPx = 2.4;
+          bright = 0.65;
+        } else if (absPos === 2) {
+          x = sign * (isCompact ? Math.min(340, stageW * 0.75) : Math.min(720, stageW * 0.56));
+          z = -380;
+          rotateY = sign * 44;
+          scale = 0.70;
+          opacity = isCompact ? 0 : 0.28;
+          blurPx = 5.5;
+          bright = 0.40;
+        } else {
+          x = sign * 620;
+          z = -560;
+          rotateY = sign * 55;
+          scale = 0.58;
+          opacity = 0;
+          blurPx = 8;
+          bright = 0.25;
+        }
+
+        card.style.transform =
+          `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) rotateY(${rotateY}deg) scale(${scale})`;
+        card.style.zIndex = Math.round(100 - absPos * 20);
+        card.style.opacity = opacity;
+        card.style.filter = absPos === 0 ? "none" : `blur(${blurPx}px) brightness(${bright})`;
+        card.style.pointerEvents = (isCompact ? absPos <= 1 : absPos <= 2) ? "auto" : "none";
+        card.classList.toggle("is-center", i === activeCertIndex);
       });
 
+      certDots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === activeCertIndex);
+      });
 
-    certClose.addEventListener(
-      "click",
-      closeCertModal
-    );
-
-
-    certOverlay.addEventListener(
-      "click",
-      function (e) {
-
-        if (
-          e.target === certOverlay
-        ) {
-          closeCertModal();
-        }
-
+      if (certCounter) {
+        const currentStr = String(activeCertIndex + 1).padStart(2, "0");
+        const totalStr = String(totalCerts).padStart(2, "0");
+        certCounter.textContent = currentStr + " / " + totalStr;
       }
-    );
+    }
 
+    function goToCert(index) {
+      if (!totalCerts) return;
+      activeCertIndex = ((index % totalCerts) + totalCerts) % totalCerts;
+      renderCertCarousel3D();
+    }
 
-    document.addEventListener(
-      "keydown",
-      function (e) {
+    if (certPrevBtn) {
+      certPrevBtn.addEventListener("click", function () {
+        goToCert(activeCertIndex - 1);
+      });
+    }
 
-        if (e.key === "Escape") {
-          closeCertModal();
+    if (certNextBtn) {
+      certNextBtn.addEventListener("click", function () {
+        goToCert(activeCertIndex + 1);
+      });
+    }
+
+    /* Clic en tarjetas: lateral gira al centro; central abre el modal */
+    let certMovedDuringDrag = false;
+
+    certCards.forEach(function (card, i) {
+      card.addEventListener("click", function () {
+        if (certMovedDuringDrag) return;
+        if (i !== activeCertIndex) {
+          goToCert(i);
+          return;
         }
+        openCertModal(card.getAttribute("data-cert-trigger"));
+      });
+    });
 
-      }
-    );
+    /* Drag / swipe horizontal sobre el escenario 3D */
+    if (certStage3d) {
+      let dragStartX = 0;
+      let isCertDragging = false;
 
+      certStage3d.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button")) return;
+        isCertDragging = true;
+        certMovedDuringDrag = false;
+        dragStartX = e.clientX;
+      });
 
-    /* =========================================================
-       DRAG HORIZONTAL — CERTIFICADOS
-    ========================================================= */
-
-    function enableDragScroll(element) {
-
-      let isDown = false;
-      let startX;
-      let scrollLeft;
-
-
-      element.addEventListener(
-        "mousedown",
-        function(e) {
-
-          isDown = true;
-
-          element.style.cursor =
-            "grabbing";
-
-          startX =
-            e.pageX -
-            element.offsetLeft;
-
-          scrollLeft =
-            element.scrollLeft;
-
+      window.addEventListener("pointermove", function (e) {
+        if (!isCertDragging) return;
+        const delta = e.clientX - dragStartX;
+        if (Math.abs(delta) > 8) {
+          certMovedDuringDrag = true;
         }
-      );
-
-
-      element.addEventListener(
-        "mouseleave",
-        function() {
-
-          isDown = false;
-
-          element.style.cursor =
-            "grab";
-
+        if (Math.abs(delta) > 55) {
+          isCertDragging = false;
+          goToCert(delta < 0 ? activeCertIndex + 1 : activeCertIndex - 1);
         }
-      );
+      });
 
+      window.addEventListener("pointerup", function () {
+        isCertDragging = false;
+        setTimeout(function () {
+          certMovedDuringDrag = false;
+        }, 40);
+      });
 
-      element.addEventListener(
-        "mouseup",
-        function() {
-
-          isDown = false;
-
-          element.style.cursor =
-            "grab";
-
-        }
-      );
-
-
-      element.addEventListener(
-        "mousemove",
-        function(e) {
-
-          if (!isDown) return;
-
+      certStage3d.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
           e.preventDefault();
-
-          const x =
-            e.pageX -
-            element.offsetLeft;
-
-          const walk =
-            (x - startX) * 1.4;
-
-          element.scrollLeft =
-            scrollLeft - walk;
-
+          goToCert(activeCertIndex + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToCert(activeCertIndex - 1);
         }
-      );
-
+      });
     }
 
+    /* Click en botón "Ver constancia / certificado" dentro de cada tarjeta */
+    document.querySelectorAll(".certificate-view").forEach(function (button) {
+      button.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const parent = button.closest("[data-cert-trigger]");
+        if (!parent) return;
+        const idx = certCards.indexOf(parent);
+        if (idx !== -1 && idx !== activeCertIndex) {
+          goToCert(idx);
+          return;
+        }
+        openCertModal(parent.getAttribute("data-cert-trigger"));
+      });
+    });
 
-    const certGalleryTrack =
-      document.getElementById(
-        "certGalleryTrack"
-      );
-
-
-    if (certGalleryTrack) {
-      enableDragScroll(
-        certGalleryTrack
-      );
-    }
+    window.addEventListener("resize", renderCertCarousel3D);
+    renderCertCarousel3D();
 
 
     /* =========================================================
-       CLICK EN BOTÓN "VER CERTIFICADO"
+       TIMELINE VERTICAL REACTIVO AL SCROLL — TRAYECTORIA
     ========================================================= */
 
-    document
-      .querySelectorAll(".certificate-view")
-      .forEach(function(button) {
+    (function initVerticalTimeline() {
+      const container = document.getElementById("tlVertical");
+      const spineFill = document.getElementById("tlSpineFill");
+      const rows = container ? Array.from(container.querySelectorAll(".tl-row")) : [];
+      const cards = container ? Array.from(container.querySelectorAll(".tl-card")) : [];
 
-        button.addEventListener(
-          "click",
-          function(e) {
+      if (!container || !spineFill || !rows.length) return;
 
-            e.stopPropagation();
-
-            const parent =
-              button.closest(
-                "[data-cert-trigger]"
-              );
-
-            if (!parent) return;
-
-            openCertModal(
-              parent.getAttribute(
-                "data-cert-trigger"
-              )
-            );
-
-          }
-        );
-
+      cards.forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--tx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--ty", (e.clientY - rect.top) + "px");
+        });
       });
+
+      function updateSpineOnScroll() {
+        const rect = container.getBoundingClientRect();
+        const triggerY = window.innerHeight * 0.62;
+        const progressPx = Math.max(0, Math.min(rect.height, triggerY - rect.top));
+        const pct = rect.height > 0 ? (progressPx / rect.height) * 100 : 0;
+
+        spineFill.style.height = pct.toFixed(2) + "%";
+
+        rows.forEach(function (row, idx) {
+          const rowRect = row.getBoundingClientRect();
+          const nodeY = rowRect.top + rowRect.height * 0.5;
+          row.classList.toggle("is-lit", idx === 0 || nodeY <= triggerY);
+        });
+      }
+
+      let ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(function () {
+            updateSpineOnScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", updateSpineOnScroll);
+      updateSpineOnScroll();
+    })();
 
   </script>
 
@@ -2854,74 +3356,74 @@
 
     const SKILLS = {
 
-      html: {
-        kicker: "Stack principal",
-        title: "HTML5 & CSS3",
-        description: "Maquetación semántica, animaciones y diseño responsivo desde cero. Me permite convertir una idea visual en una experiencia web adaptable y cuidada.",
-        level: "90%"
-      },
-
-      javascript: {
-        kicker: "Interactividad",
-        title: "JavaScript",
-        description: "Interactividad, animaciones y lógica de interfaz del lado del cliente para crear experiencias que respondan realmente a quien las utiliza.",
-        level: "82%"
-      },
-
-      c: {
-        kicker: "Fundamentos",
-        title: "Programación en C",
-        description: "Estructuras de datos, algoritmos y lógica computacional aplicada. Una base importante para entender cómo funcionan los sistemas desde niveles fundamentales.",
-        level: "75%"
-      },
-
-      uiux: {
-        kicker: "Experiencia",
-        title: "Diseño de Interfaces",
-        description: "Prototipado y construcción de sistemas visuales centrados en la experiencia de usuario, buscando interfaces claras, intuitivas y funcionales.",
-        level: "80%"
-      },
-
-      git: {
-        kicker: "Workflow",
-        title: "Control de versiones",
-        description: "Flujos de trabajo con Git para organizar, versionar y colaborar en proyectos de desarrollo de software.",
-        level: "70%"
-      },
-
-      innovation: {
-        kicker: "Mentalidad",
-        title: "Innovación y creatividad",
-        description: "Búsqueda constante de soluciones originales para problemas cotidianos, combinando tecnología, diseño y experimentación.",
-        level: "88%"
+      ia: {
+        kicker: "Enfoque principal",
+        title: "IA Aplicada & LLMs",
+        description: "Diseño e integración de asistentes clínicos con Inteligencia Artificial, flujos conversacionales con modelos de lenguaje y automatización aplicada a problemas reales en salud y tecnología.",
+        level: "86%"
       },
 
       python: {
-        kicker: "Backend",
+        kicker: "Backend & IA",
         title: "Python & Backend",
-        description: "Lógica de servidor, scripts y automatizaciones con Python, además de desarrollo de aplicaciones y servicios del lado del servidor.",
-        level: "68%"
+        description: "Desarrollo de APIs, lógica de servidor, procesamiento de datos y conexión con modelos de Inteligencia Artificial para soluciones robustas de extremo a extremo.",
+        level: "84%"
+      },
+
+      javascript: {
+        kicker: "Desarrollo Frontend",
+        title: "Frontend & JavaScript",
+        description: "Construcción de interfaces dinámicas, arquitectura de componentes e interactividad fluida del lado del cliente conectada a servicios en tiempo real.",
+        level: "85%"
+      },
+
+      uiux: {
+        kicker: "Experiencia de Usuario",
+        title: "Diseño UX/UI",
+        description: "Diseño centrado en las personas (HCD), arquitectura de información y prototipado de flujos claros para aplicaciones web y herramientas clínicas.",
+        level: "84%"
       },
 
       database: {
         kicker: "Datos",
         title: "Bases de Datos",
-        description: "Diseño y consultas en SQL y MySQL para almacenar, relacionar y organizar información de forma eficiente.",
-        level: "65%"
+        description: "Modelado relacional y consultas en SQL y MySQL para estructurar, relacionar y resguardar información de aplicaciones Full Stack de manera eficiente.",
+        level: "74%"
       },
 
       aws: {
-        kicker: "Cloud",
+        kicker: "Cloud & Infra",
         title: "AWS & Cloud",
-        description: "Conocimientos en servicios de AWS para desplegar y gestionar aplicaciones en la nube, conectando desarrollo y operación.",
-        level: "62%"
+        description: "Conocimientos en servicios en la nube de AWS y despliegues web para llevar aplicaciones de desarrollo a producción de forma ordenada.",
+        level: "68%"
+      },
+
+      html: {
+        kicker: "Maquetación Web",
+        title: "HTML5 & CSS3",
+        description: "Maquetación semántica, animaciones avanzadas y diseño responsivo desde cero para transformar cada producto en una experiencia visual cuidada.",
+        level: "90%"
+      },
+
+      apis: {
+        kicker: "Arquitectura Backend",
+        title: "APIs & Integraciones",
+        description: "Diseño de servicios REST, conexión entre frontend y backend e integración directa con modelos de lenguaje (LLMs) y APIs externas.",
+        level: "82%"
+      },
+
+      git: {
+        kicker: "Workflow",
+        title: "Git & Flujo Ágil",
+        description: "Control de versiones con Git y trabajo iterativo bajo metodologías ágiles (Scrum) para colaborar y escalar proyectos de software.",
+        level: "78%"
       },
 
       soft: {
-        kicker: "Personas",
-        title: "Habilidades blandas",
-        description: "Trabajo en equipo, comunicación y adaptabilidad, desarrolladas a través de proyectos universitarios, colaboración y experiencias de voluntariado.",
-        level: "85%"
+        kicker: "Personas & Producto",
+        title: "Liderazgo & Producto",
+        description: "Visión de producto, trabajo multidisciplinario en salud y tecnología, comunicación efectiva y mentalidad emprendedora enfocada en impacto.",
+        level: "88%"
       }
 
     };
@@ -3237,6 +3739,100 @@
 
     centerActiveSkill(false);
 
+
+    /* =========================================================
+       EFECTO DE LUZ INTERACTIVA SOBRE LA FOTO PRINCIPAL
+    ========================================================= */
+    (function initHeroSpotlight() {
+      const hero = document.getElementById("hero");
+      const stage = document.getElementById("heroPhotoStage");
+      if (!hero || !stage) return;
+
+      let targetX = 0, targetY = 0;
+      let currentX = 0, currentY = 0;
+      let rafId = null;
+      let isHovering = false;
+
+      function updateLoop() {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+
+        stage.style.setProperty("--mx", currentX + "px");
+        stage.style.setProperty("--my", currentY + "px");
+
+        if (isHovering && (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4)) {
+          rafId = requestAnimationFrame(updateLoop);
+        } else {
+          rafId = null;
+        }
+      }
+
+      hero.addEventListener("mousemove", function (e) {
+        const rect = stage.getBoundingClientRect();
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
+
+        const isNearPhoto =
+          e.clientX >= rect.left - 80 &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+
+        const isDirect =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+
+        if (isNearPhoto && !isHovering) {
+          currentX = targetX;
+          currentY = targetY;
+        }
+
+        isHovering = isNearPhoto;
+        stage.classList.toggle("is-hovering", isNearPhoto);
+        stage.classList.toggle("is-direct", isDirect);
+
+        if (isNearPhoto && !rafId) {
+          rafId = requestAnimationFrame(updateLoop);
+        }
+      });
+
+      hero.addEventListener("mouseleave", function () {
+        isHovering = false;
+        stage.classList.remove("is-hovering", "is-direct");
+      });
+    })();
+
+
+    /* =========================================================
+       EFECTO 3D INTERACTIVO ESTILO APPLE EN VEXUM SHOWCASE
+    ========================================================= */
+    (function initVexumShowcase() {
+      const card = document.getElementById("vexumHeroCard");
+      const icon = document.getElementById("vexumIcon3d");
+      if (!card || !icon) return;
+
+      card.addEventListener("mousemove", function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty("--vx", x + "px");
+        card.style.setProperty("--vy", y + "px");
+
+        const normX = (x / rect.width - 0.5) * 2;
+        const normY = (y / rect.height - 0.5) * 2;
+        const rotY = normX * 10;
+        const rotX = -normY * 10;
+
+        icon.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(10px)`;
+      });
+
+      card.addEventListener("mouseleave", function () {
+        icon.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0px)";
+      });
+    })();
 
   </script>
 
